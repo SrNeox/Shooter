@@ -12,9 +12,9 @@ namespace _Source.Scripts.Player
             _inventoryManager =  inventoryManager;
         }
 
-        private void OnTriggerEnter2D(Collider2D other)
+        private void OnCollisionEnter2D(Collision2D other)
         {
-            if (other.TryGetComponent(out Item.Item picker))
+            if (other.gameObject.TryGetComponent(out Item.Item picker))
             {
                 int remainder = _inventoryManager.TryAddItem(picker);
 
